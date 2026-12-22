@@ -368,3 +368,7 @@ Fokus pengembangan adalah penerapan integrasi backend, frontend, database, siste
 ---
 
 **StudySpot – Temukan Tempat Belajar yang Tepat, Belajar Lebih Nyaman.**
+## Halaman Monitoring dan Rendering
+- http://localhost:3001/monitoring
+- http://localhost:3001/csr
+- http://localhost:3001/ssr
