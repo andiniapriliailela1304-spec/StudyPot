@@ -13,6 +13,7 @@ opentelemetry-api>=1.30,<2
 packaging>=24,<27
 pluggy>=1.5,<2
 psycopg2-binary>=2.9.13,<3
+psycopg[binary]>=3.2
 pydantic>=2.10,<3
 Pygments>=2.18,<3
 pytest>=8,<10
