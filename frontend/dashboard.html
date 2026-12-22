@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Mahasiswa - StudySpot</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/modern-theme.css">
+</head>
+
+<body class="student-dashboard">
+
+    <aside class="sidebar">
+        <a href="dashboard.html" class="logo">
+            StudySpot<span>.</span>
+        </a>
+
+        <div class="sidebar-menu">
+            <p class="menu-label">MENU UTAMA</p>
+
+            <button type="button" class="menu-item student-nav active" data-section="dashboardSection" aria-current="page">
+                <i data-lucide="layout-dashboard" class="nav-icon"></i> Dashboard
+            </button>
+
+            <button type="button" class="menu-item student-nav" data-section="placesSection" aria-current="false">
+                <i data-lucide="map-pin" class="nav-icon"></i> Tempat Belajar
+            </button>
+
+            <button type="button" class="menu-item student-nav" data-section="recommendationSection" aria-current="false">
+                <i data-lucide="star" class="nav-icon"></i> Rekomendasi SAW
+            </button>
+
+            <button type="button" class="menu-item student-nav" data-section="sessionSection" aria-current="false">
+                <i data-lucide="clock-3" class="nav-icon"></i> Sesi Belajar
+            </button>
+
+            <a href="history.html" class="menu-item">
+                <i data-lucide="history" class="nav-icon"></i> Riwayat
+            </a>
+
+            <a href="monitor.html" class="menu-item">
+                <i data-lucide="activity" class="nav-icon"></i> Monitoring Real-Time
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebarAvatar">S</div>
+                <div>
+                    <strong id="sidebarName">Mahasiswa</strong>
+                    <small>Mahasiswa</small>
+                </div>
+            </div>
+
+            <button id="logoutButton" class="logout-button"><i data-lucide="log-out" class="nav-icon"></i> Keluar</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="topbar-user">
+                <div class="user-avatar" id="topAvatar">S</div>
+            </div>
+        </header>
+
+        <section class="student-section" id="dashboardSection">
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">STUDYSPOT STUDENT AREA</span>
+
+                <h1>
+                    Halo, <span id="welcomeName">Mahasiswa</span>!
+                </h1>
+
+                <p>
+                    Siap menemukan tempat belajar terbaik hari ini?
+                </p>
+            </div>
+
+            <div class="welcome-decoration"><i data-lucide="book-open" class="welcome-icon"></i></div>
+        </section>
+
+        <div id="pageMessage" class="page-message"></div>
+
+        <section class="statistics-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon green"><i data-lucide="map-pin"></i></div>
+                <div>
+                    <p>Total Tempat</p>
+                    <h2 id="totalPlaces">-</h2>
+                    <small>Tempat tersedia di sistem</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange"><i data-lucide="star"></i></div>
+                <div>
+                    <p>Rekomendasi SAW</p>
+                    <h2 id="totalRecommendations">-</h2>
+                    <small>Tempat yang berhasil dinilai</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue"><i data-lucide="armchair"></i></div>
+                <div>
+                    <p>Total Kursi</p>
+                    <h2 id="totalSeats">-</h2>
+                    <small>Kursi terdaftar di sistem</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple"><i data-lucide="timer"></i></div>
+                <div>
+                    <p>Sesi Aktif</p>
+                    <h2 id="activeSession">-</h2>
+                    <small>Status sesi belajar kamu</small>
+                </div>
+            </div>
+
+        </section>
+        </section>
+
+        <section class="content-section student-section" id="recommendationSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">SMART RECOMMENDATION</span>
+                    <h2>Rekomendasi Terbaik</h2>
+                    <p>Tempat belajar berdasarkan metode SAW.</p>
+                </div>
+            </div>
+
+            <div id="recommendationList" class="recommendation-list">
+                <div class="loading-state">Memuat rekomendasi...</div>
+            </div>
+
+        </section>
+
+        <section class="content-section student-section" id="placesSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">EXPLORE STUDY PLACES</span>
+                    <h2>Temukan Tempat Belajar</h2>
+                    <p>Jelajahi tempat belajar yang tersedia di StudySpot.</p>
+                </div>
+            </div>
+
+            <div class="search-area">
+                <input
+                    type="search"
+                    id="searchPlace"
+                    placeholder="Cari nama tempat atau lokasi..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="">Semua kategori</option>
+                    <option value="cafe">Cafe</option>
+                    <option value="perpustakaan">Perpustakaan</option>
+                    <option value="coworking">Coworking Space</option>
+                </select>
+            </div>
+
+            <div id="placeList" class="place-grid">
+                <div class="loading-state">Memuat tempat belajar...</div>
+            </div>
+
+        </section>
+
+        <section class="content-section session-section student-section" id="sessionSection">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">YOUR STUDY ACTIVITY</span>
+                    <h2>Sesi Belajar Saya</h2>
+                    <p>Pantau aktivitas belajar yang sedang berlangsung.</p>
+                </div>
+            </div>
+
+            <div id="sessionCard" class="session-card">
+                <div class="loading-state">Memeriksa sesi belajar...</div>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>Â© 2026 StudySpot. Find Your Focus. Find Your Spot.</p>
+        </footer>
+
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>document.addEventListener("DOMContentLoaded", () => { if (window.lucide) lucide.createIcons(); });</script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

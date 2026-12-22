@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "sqlite://"
+      SECRET_TOKEN: ci-only-dummy-secret-0123456789abcdef
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt pytest httpx ruff
+      - run: ruff check --select E9,F63,F7,F82 --exclude venv .
+      - run: pytest -q tests
+      - run: python -m compileall -q -x venv .
+  realtime:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: websocket-server } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: node --check server.js && node --check pages.js
+      - run: npm test

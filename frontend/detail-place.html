@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Tempat - StudySpot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/detail-place.css">
+    <link rel="stylesheet" href="css/modern-theme.css">
+</head>
+
+<body class="detail-page">
+
+    <nav class="detail-navbar">
+        <a href="dashboard.html" class="logo">StudySpot<span>.</span></a>
+        <a href="dashboard.html" class="back-link">â† Kembali ke Dashboard</a>
+    </nav>
+
+    <main class="detail-container">
+
+        <div id="loading" class="detail-message">
+            Memuat informasi tempat belajar...
+        </div>
+
+        <div id="errorMessage" class="detail-message error" hidden></div>
+
+        <div id="placeContent" hidden>
+
+            <section class="place-hero">
+                <div>
+                    <span id="placeCategory" class="place-category"></span>
+                    <h1 id="placeName">Nama Tempat</h1>
+                    <p id="placeAddress"></p>
+                </div>
+                <span id="verificationStatus" class="verification-badge"></span>
+            </section>
+
+            <section class="detail-grid">
+
+                <div class="detail-main">
+
+                    <article class="detail-card">
+                        <h2>Tentang Tempat</h2>
+                        <p id="placeDescription"></p>
+                    </article>
+
+                    <article class="detail-card">
+                        <h2>Informasi Tempat</h2>
+
+                        <div class="information-list">
+                            <div>
+                                <span>Lokasi</span>
+                                <strong id="placeDistrict">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Kategori</span>
+                                <strong id="placeCategoryInfo">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Akses</span>
+                                <strong id="placeAccess">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Total Kursi</span>
+                                <strong id="placeTotalSeats">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Telepon</span>
+                                <strong id="placePhone">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Website</span>
+                                <strong id="placeWebsite">-</strong>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="detail-card">
+                        <h2>Fasilitas</h2>
+                        <div id="facilityList" class="facility-list">
+                            Belum ada informasi fasilitas.
+                        </div>
+                    </article>
+
+                </div>
+
+                <aside class="detail-sidebar">
+
+                    <article class="seat-summary">
+                        <h2>Ketersediaan Kursi</h2>
+
+                        <div id="realtimeStatus" class="realtime-status">
+                            <span class="realtime-indicator"></span>
+                            Menghubungkan ke server...
+                        </div>
+
+                        <div class="seat-statistics">
+                            <div>
+                                <strong id="availableSeats">0</strong>
+                                <span>Tersedia</span>
+                            </div>
+
+                            <div>
+                                <strong id="occupiedSeats">0</strong>
+                                <span>Terisi</span>
+                            </div>
+
+                            <div>
+                                <strong id="totalSeats">0</strong>
+                                <span>Total</span>
+                            </div>
+                        </div>
+
+                        <p class="seat-note">
+                            Status kursi berdasarkan data check-in aplikasi.
+                            Kursi yang tidak tercatat tidak otomatis berarti kosong.
+                        </p>
+                    </article>
+
+                    <article class="detail-card">
+                        <h2>Peta Kursi</h2>
+
+                        <div class="seat-legend">
+                            <span><i class="available-dot"></i> Tersedia</span>
+                            <span><i class="occupied-dot"></i> Terisi</span>
+                        </div>
+
+                        <div id="seatGrid" class="seat-grid">
+                            Memuat kursi...
+                        </div>
+                    </article>
+                    <a href="checkin.html" class="detail-checkin-button">
+                        Scan QR untuk Check-in
+                    </a>
+                </aside>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="js/detail-place.js"></script>
+
+</body>
+
+</html>
