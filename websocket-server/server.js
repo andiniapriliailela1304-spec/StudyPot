@@ -163,8 +163,10 @@ function createRealtimeServer(options = {}) {
     });
 
     socket.on("disconnect", () => {
+      // Socket.IO memicu event disconnect sebelum hitungan engine diperbarui.
+      const activeClients = Math.max(0, io.engine.clientsCount - 1);
       io.emit("online_users", {
-        count: io.engine.clientsCount,
+        count: activeClients,
         timestamp: new Date().toISOString(),
       });
     });

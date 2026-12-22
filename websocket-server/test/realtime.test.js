@@ -78,3 +78,64 @@ test("two clients receive live seat snapshots and online counts", async (t) => {
   assert.equal(change.seat_id, 1);
   assert.ok(onlineCounts.includes(2));
 });
+
+test("online count decreases on disconnect and periodic push reaches both clients", async (t) => {
+  const apiServer = http.createServer((request, response) => {
+    response.setHeader("content-type", "application/json");
+    if (request.url === "/places") {
+      response.end(JSON.stringify([]));
+      return;
+    }
+    response.writeHead(404).end();
+  });
+  const apiAddress = await listen(apiServer);
+  const realtime = createRealtimeServer({
+    apiBaseUrl: `http://127.0.0.1:${apiAddress.port}`,
+    pollIntervalMs: 100,
+    corsOrigins: ["*"],
+  });
+  const address = await realtime.start(0, "127.0.0.1");
+  const url = `http://127.0.0.1:${address.port}`;
+  const first = createClient(url, { transports: ["websocket"], reconnection: false });
+  const second = createClient(url, { transports: ["websocket"], reconnection: false });
+
+  t.after(async () => {
+    first.close();
+    second.close();
+    await realtime.stop();
+    await new Promise((resolve) => apiServer.close(resolve));
+  });
+
+  const firstOnlineTwo = new Promise((resolve) => {
+    first.on("online_users", function onCount(payload) {
+      if (payload.count === 2) {
+        first.off("online_users", onCount);
+        resolve(payload);
+      }
+    });
+  });
+  const firstPush = once(first, "server_push");
+  const secondPush = once(second, "server_push");
+  await Promise.all([once(first, "connect"), once(second, "connect")]);
+  const onlineTwo = await firstOnlineTwo;
+  assert.equal(onlineTwo.count, 2);
+  assert.ok(onlineTwo.timestamp);
+  const [[pushOne], [pushTwo]] = await Promise.all([firstPush, secondPush]);
+  assert.equal(pushOne.connected_clients, 2);
+  assert.equal(pushTwo.connected_clients, 2);
+  assert.ok(pushOne.timestamp);
+  assert.equal(pushOne.timestamp, pushTwo.timestamp);
+
+  const onlineOne = new Promise((resolve) => {
+    first.on("online_users", function onCount(payload) {
+      if (payload.count === 1) {
+        first.off("online_users", onCount);
+        resolve(payload);
+      }
+    });
+  });
+  second.disconnect();
+  const remaining = await onlineOne;
+  assert.equal(remaining.count, 1);
+  assert.ok(remaining.timestamp);
+});
