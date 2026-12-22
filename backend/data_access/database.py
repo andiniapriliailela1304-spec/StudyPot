@@ -11,6 +11,14 @@ ENV_FILE = PROJECT_ROOT / ".env"
 load_dotenv(dotenv_path=ENV_FILE, override=False)
 
 DATABASE_URL = os.getenv("DATABASE_URL")
+
+# Gunakan driver psycopg2 yang tersedia di requirements.txt
+if DATABASE_URL and DATABASE_URL.startswith("postgresql+psycopg://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql+psycopg://",
+        "postgresql+psycopg2://",
+        1
+    )
 if not DATABASE_URL:
     raise RuntimeError(
         f"DATABASE_URL belum diatur. Buat file .env di {PROJECT_ROOT} "
