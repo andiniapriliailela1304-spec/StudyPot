@@ -1,0 +1,281 @@
+
+.checkin-page {
+    background: #F7FAF8;
+    min-height: 100vh;
+}
+
+.checkin-navbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid #E5ECE7;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-link {
+    color: #176B50;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.checkin-container {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+.checkin-heading {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    color: #176B50;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.checkin-heading h1 {
+    font-size: 29px;
+    color: #1C3028;
+    margin: 10px 0;
+}
+
+.checkin-heading p {
+    color: #84928A;
+    font-size: 13px;
+}
+
+.checkin-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 22px;
+}
+
+.checkin-card,
+.session-rules {
+    background: white;
+    border: 1px solid #E5ECE7;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.checkin-card h2,
+.session-rules h2 {
+    color: #1C3028;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.checkin-card > p {
+    color: #84928A;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #17251E;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.camera-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    background: #17251E;
+}
+
+.camera-placeholder span {
+    font-size: 50px;
+}
+
+.camera-placeholder p {
+    font-size: 12px;
+}
+
+.primary-button,
+.secondary-button,
+.checkout-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.primary-button {
+    background: #176B50;
+    color: white;
+}
+
+.secondary-button {
+    background: #EAF5EF;
+    color: #176B50;
+}
+
+.checkout-button {
+    background: #FFF0EF;
+    color: #C74A42;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.scanner-note {
+    font-size: 10px !important;
+    color: #9AA69E !important;
+    text-align: center;
+    margin-top: 14px;
+}
+
+.empty-session {
+    text-align: center;
+    padding: 45px 10px;
+}
+
+.empty-session span {
+    font-size: 42px;
+    color: #176B50;
+}
+
+.empty-session h3 {
+    font-size: 15px;
+    margin: 15px 0 8px;
+}
+
+.empty-session p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #84928A;
+}
+
+.session-details {
+    margin-top: 22px;
+}
+
+.session-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #EDF1EE;
+    font-size: 12px;
+}
+
+.session-details span {
+    color: #84928A;
+}
+
+.session-details strong {
+    color: #176B50;
+    text-align: right;
+}
+
+.session-status {
+    display: inline-block;
+    background: #EAF5EF;
+    color: #176B50;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.session-rules {
+    margin-top: 25px;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.rules-grid div {
+    background: #F7FAF8;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.rules-grid strong {
+    color: #176B50;
+    font-size: 19px;
+}
+
+.rules-grid p {
+    color: #84928A;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.message {
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.message.success {
+    color: #176B50;
+    background: #EAF5EF;
+}
+
+.message.error {
+    color: #B83F3F;
+    background: #FDECEC;
+}
+
+@media (max-width: 750px) {
+    .checkin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkin-heading h1 {
+        font-size: 23px;
+    }
+}
+.upload-qr-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    background: white;
+    color: #176B50;
+    border: 1px solid #176B50;
+    border-radius: 9px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.upload-qr-button:hover {
+    background: #eaf5ef;
+}

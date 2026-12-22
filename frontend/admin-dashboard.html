@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - StudySpot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="student-dashboard">
+    <aside class="sidebar">
+        <a href="admin-dashboard.html" class="logo">StudySpot<span>.</span></a>
+        <div class="sidebar-menu">
+            <p class="menu-label">ADMINISTRATOR</p>
+            <button class="menu-item admin-nav active" data-section="placesSection">Tempat Belajar</button>
+            <button class="menu-item admin-nav" data-section="seatsSection">Kursi</button>
+            <button class="menu-item admin-nav" data-section="criteriaSection">Kriteria SAW</button>
+            <button class="menu-item admin-nav" data-section="scoresSection">Nilai Tempat</button>
+            <button class="menu-item admin-nav" data-section="auditSection">Audit Log</button>
+        </div>
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="adminAvatar">A</div>
+                <div><strong id="adminName">Administrator</strong><small>Admin</small></div>
+            </div>
+            <button id="adminLogout" class="logout-button">Keluar</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div><p class="breadcrumb">Workspace / Administrator</p><h2>Dashboard Administrator</h2></div>
+        </header>
+
+        <div id="adminMessage" class="page-message"></div>
+
+        <section class="content-section admin-section" id="placesSection">
+            <div class="section-heading">
+                <div><span class="section-label">MASTER DATA</span><h2>Tempat Belajar</h2></div>
+                <button id="refreshPlaces" class="detail-button admin-action">Refresh</button>
+            </div>
+            <form id="placeForm" class="admin-form">
+                <input id="placeName" name="name" type="text" aria-label="Nama tempat" placeholder="Nama tempat" minlength="3" required>
+                <input id="placeAddress" name="address" type="text" aria-label="Alamat" placeholder="Alamat" required>
+                <input id="placeDistrict" name="district" type="text" aria-label="Distrik" placeholder="Distrik">
+                <input id="placeCategory" name="category" type="text" aria-label="Kategori" placeholder="Kategori" required>
+                <input id="placePhone" name="phone" type="text" aria-label="Telepon" placeholder="Telepon">
+                <input id="placeWebsite" name="website" type="url" aria-label="Website" placeholder="https://...">
+                <input id="placeFacilities" name="facilities" type="text" aria-label="Fasilitas" placeholder="Wi-Fi, Colokan, AC">
+                <select id="placeVerification" aria-label="Status verifikasi" disabled>
+                    <option value="unverified">Belum terverifikasi</option>
+                    <option value="verified">Terverifikasi</option>
+                    <option value="rejected">Ditolak</option>
+                </select>
+                <select id="placeActive" aria-label="Status tempat" disabled>
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                </select>
+                <button id="placeSubmit" type="submit" class="detail-button admin-action">Tambah Tempat</button>
+                <button id="placeCancelEdit" type="button" class="admin-cancel" hidden>Batal edit</button>
+            </form>
+            <div id="placeTable" class="admin-table"></div>
+        </section>
+
+        <section class="content-section admin-section" id="seatsSection" hidden>
+            <div class="section-heading"><div><span class="section-label">KURSI</span><h2>Pengelolaan Kursi</h2></div></div>
+            <form id="seatForm" class="admin-form">
+                <select id="seatPlace" aria-label="Pilih tempat untuk kursi" required></select>
+                <input id="seatNumber" type="text" aria-label="Nomor kursi" placeholder="Nomor kursi (contoh: A1)" required>
+                <button id="seatSubmit" type="submit" class="detail-button admin-action">Tambah Kursi</button>
+                <button id="seatCancelEdit" type="button" class="admin-cancel" hidden>Batal edit</button>
+            </form>
+            <div id="seatTable" class="admin-table"></div>
+        </section>
+
+        <section class="content-section admin-section" id="criteriaSection" hidden>
+            <div class="section-heading"><div><span class="section-label">SAW</span><h2>Kriteria dan Bobot</h2></div></div>
+            <form id="criteriaForm" class="admin-form">
+                <input id="criteriaName" type="text" aria-label="Nama kriteria" placeholder="Nama kriteria" minlength="2" required>
+                <input id="criteriaWeight" type="number" aria-label="Bobot kriteria" min="0.01" max="1" step="0.01" placeholder="Bobot (0-1)" required>
+                <select id="criteriaType" aria-label="Jenis kriteria" required><option value="benefit">Benefit</option><option value="cost">Cost</option></select>
+                <button id="criteriaSubmit" type="submit" class="detail-button admin-action">Tambah Kriteria</button>
+                <button id="criteriaCancelEdit" type="button" class="admin-cancel" hidden>Batal edit</button>
+            </form>
+            <p id="criteriaWeightTotal" class="criteria-total" aria-live="polite"></p>
+            <div id="criteriaTable" class="admin-table"></div>
+        </section>
+
+        <section class="content-section admin-section" id="scoresSection" hidden>
+            <div class="section-heading"><div><span class="section-label">SAW</span><h2>Nilai Alternatif</h2></div></div>
+            <form id="scoreForm" class="admin-form">
+                <select id="scorePlace" aria-label="Tempat belajar untuk dinilai" required></select>
+                <select id="scoreCriteria" aria-label="Kriteria penilaian" required></select>
+                <input id="scoreValue" type="number" aria-label="Nilai alternatif" min="1" max="5" step="0.1" placeholder="Nilai 1-5" required>
+                <button type="submit" class="detail-button admin-action">Simpan Nilai</button>
+            </form>
+            <p id="scoreCoverage" class="criteria-total" aria-live="polite"></p>
+            <div id="scoreTable" class="admin-table"></div>
+        </section>
+
+        <section class="content-section admin-section" id="auditSection" hidden>
+            <div class="section-heading"><div><span class="section-label">MONITORING</span><h2>Audit Log</h2></div></div>
+            <div id="requestLogSummary" class="request-log-summary" aria-live="polite"></div>
+            <h3 class="audit-subheading">Riwayat Request HTTP</h3>
+            <div id="requestLogHistory" class="admin-table"></div>
+            <h3 class="audit-subheading">Riwayat Aktivitas StudySpot</h3>
+            <div id="auditTable" class="admin-table"></div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

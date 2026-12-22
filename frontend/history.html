@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Belajar - StudySpot</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+</head>
+
+<body class="history-page">
+
+    <nav class="history-navbar">
+        <a href="dashboard.html" class="logo">
+            StudySpot<span>.</span>
+        </a>
+
+        <a href="dashboard.html" class="back-link">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <main class="history-container">
+
+        <header class="history-heading">
+            <span class="section-label">STUDY ACTIVITY</span>
+            <h1>Riwayat Sesi Belajar</h1>
+            <p>Lihat aktivitas dan perjalanan belajarmu di StudySpot.</p>
+        </header>
+
+        <div class="history-summary">
+            <article class="summary-card">
+                <span>Total Sesi</span>
+                <strong id="totalSessions">0</strong>
+            </article>
+
+            <article class="summary-card">
+                <span>Sesi Selesai</span>
+                <strong id="completedSessions">0</strong>
+            </article>
+
+            <article class="summary-card">
+                <span>Total Durasi</span>
+                <strong id="totalDuration">0 jam</strong>
+            </article>
+        </div>
+
+        <section class="history-list-section">
+
+            <div class="history-list-heading">
+                <div>
+                    <h2>Aktivitas Belajar</h2>
+                    <p>Daftar seluruh sesi belajar kamu.</p>
+                </div>
+
+                <button id="refreshHistory" class="refresh-button">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="historyMessage" class="history-message" hidden></div>
+
+            <div id="historyList">
+                <div class="history-loading">
+                    Memuat riwayat belajar...
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/history.js"></script>
+
+</body>
+</html>

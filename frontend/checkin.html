@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Check-in - StudySpot</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkin.css">
+</head>
+
+<body class="checkin-page">
+
+    <nav class="checkin-navbar">
+        <a href="dashboard.html" class="logo">StudySpot<span>.</span></a>
+        <a href="dashboard.html" class="back-link">← Dashboard</a>
+    </nav>
+
+    <main class="checkin-container">
+
+        <header class="checkin-heading">
+            <span class="section-label">STUDY SESSION</span>
+            <h1>Mulai Sesi Belajarmu</h1>
+            <p>Scan QR Code pada kursi untuk memulai sesi belajar.</p>
+        </header>
+
+        <div id="message" class="message" hidden></div>
+
+        <section class="checkin-grid">
+
+            <article class="checkin-card scanner-card">
+                <h2>Scan QR Code Kursi</h2>
+                <p>Arahkan kamera ke QR Code unik yang tersedia pada kursi.</p>
+
+                <div class="camera-container">
+                    <video id="camera" autoplay muted playsinline></video>
+                    <div id="cameraPlaceholder" class="camera-placeholder">
+                        <span>▦</span>
+                        <p>Kamera belum diaktifkan</p>
+                    </div>
+                </div>
+
+                <button id="startCamera" class="primary-button">
+                    Aktifkan Kamera
+                </button>
+
+                <button id="stopCamera" class="secondary-button" hidden>
+                    Matikan Kamera
+                </button>
+                <!-- UPLOAD FOTO QR -->
+                <div class="upload-qr-section">
+                    <p>Atau upload foto QR dari perangkat:</p>
+
+                    <input type="file" id="qrImageInput" accept="image/*" hidden>
+
+                    <label for="qrImageInput" class="upload-qr-button">
+                        Upload Foto QR
+                    </label>
+
+                    <p id="uploadStatus"></p>
+                </div>
+
+                <canvas id="qrCanvas" hidden></canvas>
+
+                <p class="scanner-note">
+                    Pastikan browser mendapatkan izin menggunakan kamera.
+                </p>
+            </article>
+
+            <article class="checkin-card session-card">
+                <h2>Sesi Belajar Aktif</h2>
+
+                <div id="sessionContent">
+                    <div class="empty-session">
+                        <span>◷</span>
+                        <h3>Belum Ada Sesi Aktif</h3>
+                        <p>Scan QR Code kursi untuk memulai sesi belajar.</p>
+                    </div>
+                </div>
+
+                <div id="sessionActions" hidden>
+                    <button id="extendButton" class="primary-button">
+                        Perpanjang 3 Jam
+                    </button>
+
+                    <button id="checkoutButton" class="checkout-button">
+                        Akhiri Sesi Belajar
+                    </button>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="session-rules">
+            <h2>Ketentuan Sesi Belajar</h2>
+
+            <div class="rules-grid">
+                <div>
+                    <strong>3 Jam</strong>
+                    <p>Durasi awal sesi belajar.</p>
+                </div>
+
+                <div>
+                    <strong>2 Kali</strong>
+                    <p>Maksimal perpanjangan sesi.</p>
+                </div>
+
+                <div>
+                    <strong>9 Jam</strong>
+                    <p>Total durasi maksimal.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <!-- Library untuk membaca QR dari foto -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="js/checkin.js"></script>
+
+</body>
+
+</html>
