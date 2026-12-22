@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring Real-Time - StudySpot</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <style>
+    .monitor-wrap{max-width:1000px;margin:40px auto;padding:24px}
+    .monitor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0}
+    .monitor-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px}
+    .monitor-card h2{font-size:14px;color:#64748b;margin:0 0 10px}
+    .monitor-value{font-size:32px;font-weight:700;color:#166534}
+    .monitor-status{font-weight:600}
+    #monitorHistory{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+    #monitorHistory li{padding:12px;border-bottom:1px solid #e5e7eb;font-size:14px}
+    .monitor-time{display:block;color:#64748b;font-size:12px;margin-bottom:4px}
+  </style>
+    <link rel="stylesheet" href="css/modern-theme.css">
+</head>
+<body class="student-dashboard monitor-page">
+  <aside class="sidebar">
+    <a href="dashboard.html" class="logo">StudySpot<span>.</span></a>
+    <div class="sidebar-menu">
+      <p class="menu-label">MENU UTAMA</p>
+      <a href="dashboard.html" class="menu-item">
+        <i data-lucide="layout-dashboard" class="nav-icon"></i> Dashboard
+      </a>
+      <a href="dashboard.html#placesSection" class="menu-item">
+        <i data-lucide="map-pin" class="nav-icon"></i> Tempat Belajar
+      </a>
+      <a href="dashboard.html#recommendationSection" class="menu-item">
+        <i data-lucide="star" class="nav-icon"></i> Rekomendasi SAW
+      </a>
+      <a href="dashboard.html#sessionSection" class="menu-item">
+        <i data-lucide="clock-3" class="nav-icon"></i> Sesi Belajar
+      </a>
+      <a href="history.html" class="menu-item">
+        <i data-lucide="history" class="nav-icon"></i> Riwayat
+      </a>
+      <a href="monitor.html" class="menu-item active" aria-current="page">
+        <i data-lucide="activity" class="nav-icon"></i> Monitoring Real-Time
+      </a>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="user-avatar" id="monitorAvatar">S</div>
+        <div><strong id="monitorName">Mahasiswa</strong><small>Mahasiswa</small></div>
+      </div>
+      <button id="monitorLogout" class="logout-button" type="button">
+        <i data-lucide="log-out" class="nav-icon"></i> Keluar
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <p class="breadcrumb">Workspace / Monitoring</p>
+        <h2>Monitoring Real-Time</h2>
+      </div>
+      <div class="topbar-user"><div class="user-avatar" id="monitorTopAvatar">S</div></div>
+    </header>
+
+    <div class="monitor-wrap">
+      <h1>Monitoring Real-Time StudySpot</h1>
+      <p>Memantau koneksi pengguna dan pembaruan otomatis dari server.</p>
+      <section class="monitor-grid">
+        <article class="monitor-card">
+          <h2>Pengguna Online</h2>
+          <div class="monitor-value" id="onlineCount">0</div>
+        </article>
+        <article class="monitor-card">
+          <h2>Status WebSocket</h2>
+          <div class="monitor-status" id="connectionStatus">Menghubungkan...</div>
+        </article>
+        <article class="monitor-card">
+          <h2>Pembaruan Terakhir</h2>
+          <div id="lastUpdate">Belum ada data</div>
+        </article>
+      </section>
+      <section class="monitor-card monitor-history-card">
+        <h2>Riwayat Pesan dan Server Push</h2>
+        <ul id="monitorHistory"><li>Menunggu pesan dari server...</li></ul>
+      </section>
+    </div>
+  </main>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => { if (window.lucide) lucide.createIcons(); });</script>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="js/monitor.js"></script>
+</body>
+</html>
