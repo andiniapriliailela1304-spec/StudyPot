@@ -20,7 +20,7 @@ function createRealtimeServer(options = {}) {
   const apiBaseUrl = (options.apiBaseUrl || process.env.API_BASE_URL || "http://127.0.0.1:8000")
     .replace(/\/$/, "");
   const pollIntervalMs = options.pollIntervalMs || 5000;
-  const corsOrigins = options.corsOrigins || (process.env.CORS_ORIGINS || "http://localhost:3000,http://localhost:5173,http://127.0.0.1:5500")
+  const corsOrigins = options.corsOrigins || (process.env.CORS_ORIGINS || "http://localhost:3000,http://localhost:5173,http://localhost:5500,http://127.0.0.1:5500")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
