@@ -1,5 +1,3 @@
-[Reading 75 lines from start (total: 75 lines, 0 remaining)]
-
 (function () {
   const socketUrl = typeof SOCKET_URL !== "undefined" ? SOCKET_URL : "";
   const onlineCount = document.getElementById("onlineCount");
@@ -76,4 +74,3 @@
     window.location.href = "login.html";
   });
 
-[executed on device: dini-maniss (82c7e5a4-f0ac-4369-8cbf-55f2e54431d6)]

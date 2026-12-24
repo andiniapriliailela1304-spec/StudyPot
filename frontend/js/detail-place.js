@@ -1,6 +1,3 @@
-[Reading 222 lines from start (total: 222 lines, 0 remaining)]
-
-
 const params = new URLSearchParams(window.location.search);
 const placeId = params.get("id");
 
@@ -222,5 +219,3 @@ if (typeof io !== "undefined" && socketEndpoint) {
         renderSeats(update.seats);
     });
 }
-
-[executed on device: dini-maniss (82c7e5a4-f0ac-4369-8cbf-55f2e54431d6)]
