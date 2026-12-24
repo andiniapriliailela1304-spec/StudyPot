@@ -1,3 +1,5 @@
+[Reading 222 lines from start (total: 222 lines, 0 remaining)]
+
 
 const params = new URLSearchParams(window.location.search);
 const placeId = params.get("id");
@@ -187,10 +189,10 @@ function renderSeats(seats) {
 loadPlaceDetail();
 
 // Monitoring real-time status kursi melalui Socket.IO.
-const socketEndpoint = "http://127.0.0.1:3001";
+const socketEndpoint = typeof SOCKET_URL !== "undefined" ? SOCKET_URL : "";
 const realtimeStatus = document.getElementById("realtimeStatus");
 
-if (typeof io !== "undefined") {
+if (typeof io !== "undefined" && socketEndpoint) {
     const socket = io(socketEndpoint, {
         transports: ["websocket", "polling"]
     });
@@ -220,3 +222,5 @@ if (typeof io !== "undefined") {
         renderSeats(update.seats);
     });
 }
+
+[executed on device: dini-maniss (82c7e5a4-f0ac-4369-8cbf-55f2e54431d6)]

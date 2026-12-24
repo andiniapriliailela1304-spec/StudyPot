@@ -1,0 +1,3 @@
+// Generated at container startup from Railway environment variables.
+const API_BASE_URL = "${API_BASE_URL}";
+const SOCKET_URL = "${SOCKET_URL}";
